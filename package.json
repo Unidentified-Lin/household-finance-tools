@@ -2,7 +2,7 @@
   "name": "shared-balance",
   "version": "1.0.0",
   "private": true,
-  "description": "一起有餘：雙人家庭分攤與加薪模擬工具",
+  "description": "家庭財務工具箱：家庭分攤與房貸負擔試算",
   "scripts": {
     "start": "node scripts/serve.cjs",
     "test": "node model.test.cjs && node settings.test.cjs"

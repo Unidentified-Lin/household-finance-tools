@@ -1,6 +1,6 @@
-# 一起有餘 Shared Balance
+# 家庭財務工具箱
 
-純前端家庭分攤試算器，可直接開啟網頁，也可透過 npm 啟動本機網站，不需要 Python。
+純前端工具箱，包含「一起有餘」家庭分攤與「房貸負擔試算」。首頁可切換至兩個獨立工具。
 
 ## 本機使用
 
@@ -22,7 +22,7 @@ npm start
 
 直接開啟檔案與使用 localhost 的瀏覽器儲存空間不同，切換方式時可透過「匯出設定／匯入設定」搬移資料；部分瀏覽器會限制本機檔案的儲存功能，此時請使用 npm 方式。
 
-## 功能
+## 一起有餘
 
 - A、B 月收入與個人最低保留金額，分攤比例滑桿與百分比輸入。
 - 支出明細集中於對話框，長清單獨立捲動。
@@ -40,15 +40,19 @@ npm start
 
 為保留既有資料，沿用 localStorage 的 `together-budget-v1` 鍵。更換網域或裝置時，請透過匯出／匯入轉移設定。
 
+## 房貸負擔試算
+
+依填入的月收、貸款金額或房價，自動顯示購屋預算、房貸負擔或各區間所需收入。貸款金額與房屋總價按貸款成數連動，並提供現金流、升息壓力測試與年限比較。
+
 ## 專案結構
 
 ```text
 dist/                 手寫的網站原始碼，同時也是直接部署目錄
-  index.html          單頁結構
-  style.css           響應式樣式
-  app.js              畫面互動、儲存與檔案匯入匯出
-  model.js            分攤與加薪計算
-  settings.js         匯入設定的驗證
+  index.html          工具箱首頁
+  toolbox.css         首頁樣式
+  tools/
+    shared-balance/   家庭分攤頁面、計算與設定管理
+    mortgage/         房貸試算頁面、互動與計算
 model.test.cjs        計算模型測試
 settings.test.cjs     設定驗證測試
 scripts/serve.cjs     npm start 使用的本機靜態伺服器
@@ -58,5 +62,7 @@ scripts/serve.cjs     npm start 使用的本機靜態伺服器
 ## 部署
 
 無建置步驟，將 `dist/` 的內容部署至任何靜態網站服務即可，網站入口為 `index.html`。`dist/` 是原始碼，應納入版本控制，不可視為可刪除的建置產物。`.openai/hosting.json` 不含認證密鑰；一般靜態服務不使用此檔案，透過 Sites 發布時才會使用現有網站識別。
+
+GitHub Pages 使用 `.github/workflows/pages.yml` 將整個 `dist/` 發布至專案網站。
 
 瀏覽器測試產物、部署壓縮檔及使用者匯出的設定檔均已忽略。不要將個人收入／支出備份或登入憑證提交至 repo。

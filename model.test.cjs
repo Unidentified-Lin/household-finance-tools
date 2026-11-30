@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const {calculate,simulate} = require('./dist/model.js');
+const {calculate,simulate} = require('./dist/tools/shared-balance/model.js');
 let count = 0;
 for (let i=0;i<10000;i++) {
   const income=[Math.floor(Math.random()*100000),Math.floor(Math.random()*100000)];

@@ -22,7 +22,7 @@ const server = http.createServer(async (req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400); res.end('Bad request'); return; }
-  const file = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+  const file = path.resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname));
   if (!inside(file)) { res.writeHead(403); res.end('Forbidden'); return; }
   try {
     const actual = await fs.realpath(file);
@@ -37,4 +37,4 @@ server.on('error', error => {
   console.error(error.code === 'EADDRINUSE' ? `連接埠 ${port} 已被占用，請停止既有服務或設定 PORT。` : error.message);
   process.exitCode = 1;
 });
-server.listen(port, '127.0.0.1', () => console.log(`一起有餘：http://localhost:${port}\n按 Ctrl+C 停止。`));
+server.listen(port, '127.0.0.1', () => console.log(`家庭財務工具箱：http://localhost:${port}\n按 Ctrl+C 停止。`));

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="description" content="從稅後月收估購屋預算，或用房貸本金比較負擔區間、所需收入及升息影響。">
+  <meta property="og:title" content="房貸負擔試算">
+  <meta property="og:description" content="比較五個房貸負擔區間、所需收入及升息影響。">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>房貸負擔試算</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="mortgage.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#calculator">跳至試算</a>
+  <header class="top"><div class="wrap top-inner"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span> 返回家庭財務工具箱</a><a class="top-link" href="#method">計算方式</a></div></header>
+  <main class="wrap" id="calculator">
+    <div class="intro" data-enter>
+      <div><h1>房貸負擔試算</h1><p>比較各區間的貸款上限、所需收入與升息後的月付。</p></div>
+      <button type="button" id="reset" class="text-button">恢復預設</button>
+    </div>
+    <div class="workspace">
+      <aside class="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">試算條件</h2>
+        <div data-field="income"></div>
+        <div class="property-fields">
+          <div data-field="principal"></div>
+          <div data-field="price"></div>
+          <div data-field="ltv"></div>
+          <p id="property-help" class="field-help">填貸款金額或房價，另一個金額會依成數換算。</p>
+          <p id="property-equity" class="property-equity" hidden></p>
+        </div>
+        <div data-field="rate"></div>
+        <div data-field="years"></div>
+        <details id="extras" class="extras">
+          <summary>其他負債與支出</summary>
+          <div data-field="debt"></div>
+          <div data-field="living"></div>
+          <div data-field="holding"></div>
+          <div data-field="reserve"></div>
+          <div data-field="available"></div>
+          <div data-field="debtLimit"></div>
+          <label class="check"><input type="checkbox" id="apply-debt-limit"> 將總負債目標用於預算與收入門檻</label>
+        </details>
+        <p class="privacy">金額以新台幣計。本頁在瀏覽器內計算。</p>
+      </aside>
+      <div class="results">
+        <section id="summary" class="overview" aria-label="試算摘要"></section>
+        <section class="panel bands-panel" aria-labelledby="bands-title">
+          <div class="section-head"><div><h2 id="bands-title">五個負擔區間</h2><p id="bands-hint"></p></div></div>
+          <div id="spectrum"></div>
+          <div id="bands" class="bands"></div>
+        </section>
+        <section class="panel" aria-labelledby="flow-title" id="flow-panel">
+          <div class="section-head"><div><h2 id="flow-title">每月現金流</h2><p id="flow-note"></p></div></div>
+          <div id="flow"></div>
+        </section>
+        <section class="panel" aria-labelledby="stress-title">
+          <div class="section-head scenario-head"><div><h2 id="stress-title">升息壓力測試</h2><p id="stress-note"></p></div><div data-field="shock"></div></div>
+          <div id="stress"></div>
+        </section>
+        <section class="panel" aria-labelledby="term-title">
+          <div class="section-head"><div><h2 id="term-title">不同年限的還款代價</h2><p>本金及利率相同時，比較月付與全期利息。選取年限可套用至整份試算。</p></div></div>
+          <div id="terms"></div>
+        </section>
+      </div>
+    </div>
+    <details id="method" class="method">
+      <summary>計算方式與假設</summary>
+      <ul>
+        <li>房貸佔比為房貸月付除以稅後月收。總負債比另計入其他每月貸款。預設 40% 是可調的總負債參考線，勾選後會套用至預算與收入門檻。</li>
+        <li>最理想為 30% 以下（含），合理為超過 30% 至 35%，警戒為超過 35% 至 45%，偏高為超過 45% 且低於 50%，高風險為 50% 起。區間以未四捨五入的比例判定。</li>
+        <li>房貸以無寬限期、本息平均攤還計算。升息情境以同一筆本金及年限、從借款起採用較高利率。貸款利率與成數為試算假設，實際條件依銀行核定。</li>
+        <li>有填生活費、持有成本或最低結餘時，會以已填項目限制預算、改善目標及收入門檻。其他債務會計入現金流，頭期款與推估房價未含交屋及貸款相關的一次性費用。</li>
+        <li>從收入估房價時，可用頭期款未填則按所填貸款成數推估。填寫後，成數視為上限，房價同時受現金、成數與貸款負擔限制。</li>
+        <li>貸款金額與房價依成數互相換算。調整成數時保留最後直接輸入的金額，清空任一金額會清空兩欄。月收留空時，會用目前貸款反推所需收入。</li>
+      </ul>
+      <p><a href="https://pip.moi.gov.tw/Publicize/Info/C1040" target="_blank" rel="noopener">內政部不動產資訊平台・房貸利息試算公式</a></p>
+    </details>
+  </main>
+</body>
+</html>
